@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ImmersiveContent | Design de Conteúdo Longo</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Georgia", "Times New Roman", "Merriweather", serif;
+      }
+
+      body {
+        background: #f5f3f0;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Container principal */
+      .site-container {
+        max-width: 900px;
+        width: 100%;
+        margin: 0 auto;
+        background: white;
+        border-radius: 32px;
+        box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+      }
+
+      /* ASCII Art do design */
+      .ascii-art {
+        background: #1e1e2f;
+        color: #cba6f7;
+        font-family: "Courier New", monospace;
+        padding: 15px;
+        border-bottom: 3px solid #a78bfa;
+        overflow-x: auto;
+        font-size: 9px;
+        line-height: 1.3;
+      }
+
+      .ascii-art pre {
+        margin: 0;
+      }
+
+      /* Conteúdo do artigo */
+      .article-content {
+        padding: 50px 60px;
+        background: white;
+      }
+
+      /* TÍTULO */
+      .article-title {
+        font-size: 48px;
+        font-weight: 900;
+        color: #1e1e2f;
+        line-height: 1.1;
+        margin-bottom: 15px;
+        letter-spacing: -0.02em;
+      }
+
+      /* Subtítulo */
+      .article-subtitle {
+        font-size: 24px;
+        font-weight: 300;
+        color: #6b7280;
+        margin-bottom: 40px;
+        font-style: italic;
+        border-left: 4px solid #a78bfa;
+        padding-left: 20px;
+      }
+
+      /* IMAGEM DE ABERTURA */
+      .featured-image {
+        width: 100%;
+        height: 350px;
+        background: linear-gradient(135deg, #8b5cf6, #c084fc, #f9a8d4);
+        border-radius: 24px;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 80px;
+        box-shadow: 0 20px 30px -10px rgba(139, 92, 246, 0.4);
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .featured-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 30px 40px -10px rgba(139, 92, 246, 0.6);
+      }
+
+      /* Texto do artigo */
+      .article-text {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #2d2d3a;
+        margin-bottom: 30px;
+      }
+
+      .article-text p {
+        margin-bottom: 25px;
+      }
+
+      .article-text p:first-of-type::first-letter {
+        font-size: 70px;
+        float: left;
+        line-height: 0.8;
+        margin-right: 15px;
+        color: #8b5cf6;
+        font-weight: bold;
+        font-family: Georgia, serif;
+      }
+
+      /* CITAÇÃO EM DESTAQUE */
+      .quote-block {
+        background: #f3f0ff;
+        border-left: 8px solid #8b5cf6;
+        padding: 30px 40px;
+        margin: 40px 0;
+        border-radius: 0 60px 60px 0;
+        font-size: 24px;
+        font-style: italic;
+        color: #1e1e2f;
+        font-weight: 500;
+        box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.1);
+        position: relative;
+      }
+
+      .quote-block::before {
+        content: '"';
+        font-size: 120px;
+        color: #8b5cf6;
+        opacity: 0.1;
+        position: absolute;
+        top: -20px;
+        left: 10px;
+        font-family: Georgia, serif;
+      }
+
+      .quote-author {
+        margin-top: 15px;
+        font-size: 16px;
+        font-weight: 400;
+        color: #6b7280;
+        text-align: right;
+        font-style: normal;
+      }
+
+      /* GRÁFICO / INFOGRAFIA */
+      .infographic {
+        width: 100%;
+        height: 250px;
+        background: linear-gradient(135deg, #1e1e2f, #2d2d3a);
+        border-radius: 24px;
+        margin: 40px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .infographic:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.3);
+      }
+
+      .infographic::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.05) 0px,
+          rgba(255, 255, 255, 0.05) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      }
+
+      /* VÍDEO RELACIONADO */
+      .video-related {
+        width: 100%;
+        height: 350px;
+        background: #1e1e2f;
+        border-radius: 24px;
+        margin: 40px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+        position: relative;
+        cursor: pointer;
+        transition: 0.3s;
+        border: 2px solid #a78bfa;
+      }
+
+      .video-related:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 30px #a78bfa;
+      }
+
+      .video-related::after {
+        content: "▶";
+        font-size: 80px;
+        color: rgba(255, 255, 255, 0.8);
+        text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Conclusão */
+      .conclusion {
+        margin: 40px 0 30px;
+        padding: 30px;
+        background: #f9f9ff;
+        border-radius: 24px;
+        font-size: 20px;
+        font-weight: 500;
+        color: #1e1e2f;
+        border: 1px solid #e2e8f0;
+      }
+
+      /* SEÇÃO DE COMENTÁRIOS */
+      .comments-section {
+        background: #f5f3f0;
+        padding: 50px 60px;
+        border-top: 2px solid #e2e8f0;
+      }
+
+      .comments-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e1e2f;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .comments-title span {
+        background: #8b5cf6;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 50px;
+        font-size: 16px;
+      }
+
+      .comment {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+        padding: 25px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: 0.3s;
+        cursor: pointer;
+      }
+
+      .comment:hover {
+        transform: translateX(5px);
+        box-shadow: 0 10px 25px rgba(139, 92, 246, 0.1);
+      }
+
+      .comment-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #8b5cf6, #c084fc);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 20px;
+      }
+
+      .comment-content {
+        flex: 1;
+      }
+
+      .comment-author {
+        font-weight: 700;
+        color: #1e1e2f;
+        margin-bottom: 5px;
+      }
+
+      .comment-date {
+        font-size: 12px;
+        color: #94a3b8;
+        margin-bottom: 10px;
+      }
+
+      .comment-text {
+        color: #334155;
+        line-height: 1.6;
+        font-size: 15px;
+      }
+
+      .comment-actions {
+        display: flex;
+        gap: 20px;
+        margin-top: 10px;
+        color: #8b5cf6;
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .comment-actions span {
+        cursor: pointer;
+      }
+
+      .comment-form {
+        margin-top: 40px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .comment-form input {
+        flex: 2;
+        min-width: 250px;
+        padding: 15px 20px;
+        border: 2px solid #e2e8f0;
+        border-radius: 60px;
+        font-size: 15px;
+        font-family: "Inter", sans-serif;
+      }
+
+      .comment-form button {
+        background: #8b5cf6;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 60px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        font-family: "Inter", sans-serif;
+        flex: 1;
+        min-width: 150px;
+      }
+
+      .comment-form button:hover {
+        background: #6d28d9;
+        transform: scale(1.02);
+      }
+
+      /* Rodapé */
+      .footer {
+        background: #1e1e2f;
+        color: #94a3b8;
+        padding: 30px;
+        text-align: center;
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Responsividade */
+      @media (max-width: 768px) {
+        .article-content {
+          padding: 30px 20px;
+        }
+
+        .article-title {
+          font-size: 36px;
+        }
+
+        .article-subtitle {
+          font-size: 20px;
+        }
+
+        .featured-image {
+          height: 250px;
+          font-size: 60px;
+        }
+
+        .quote-block {
+          font-size: 20px;
+          padding: 20px;
+        }
+
+        .infographic,
+        .video-related {
+          height: 200px;
+        }
+
+        .comments-section {
+          padding: 30px 20px;
+        }
+
+        .comment {
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-container">
+      <!-- ASCII Art do design Conteúdo Imersivo -->
+      <div class="ascii-art">
+        <pre>
++--------------------------------------------------------------------+
+|                                                                    |
+|                    TÍTULO                                          |
+|                                                                    |
+|              Subtítulo do artigo                                   |
+|                                                                    |
+|  [IMAGEM DE ABERTURA]                                              |
+|                                                                    |
+|  Texto do artigo... flui                                           |
+|  naturalmente...                                                   |
+|                                                                    |
+|  +----------------------------------+                              |
+|  |  "Citação importante em           |                              |
+|  |   destaque visual"                |                              |
+|  +----------------------------------+                              |
+|                                                                    |
+|  Continuação do texto                                               |
+|                                                                    |
+|  [GRÁFICO/INFOGRAFIA]                                              |
+|                                                                    |
+|  Mais texto...                                                     |
+|                                                                    |
+|  [VÍDEO RELACIONADO]                                               |
+|                                                                    |
+|  Conclusão do artigo...                                            |
+|                                                                    |
++--------------------------------------------------------------------+
+|  COMENTÁRIOS                                                        |
++--------------------------------------------------------------------+
+            </pre
+        >
+      </div>
+
+      <!-- CONTEÚDO PRINCIPAL DO ARTIGO -->
+      <article class="article-content">
+        <!-- TÍTULO -->
+        <h1 class="article-title">A Arte do Design de Conteúdo Imersivo</h1>
+
+        <!-- SUBTÍTULO -->
+        <h2 class="article-subtitle">
+          Como criar experiências de leitura que cativam e engajam
+        </h2>
+
+        <!-- IMAGEM DE ABERTURA -->
+        <div
+          class="featured-image"
+          onclick="alert('Imagem de abertura: Leitura imersiva')"
+        >
+          <span>📚</span>
+        </div>
+
+        <!-- TEXTO DO ARTIGO (início) -->
+        <div class="article-text">
+          <p>
+            O design de conteúdo imersivo vai além da simples diagramação de
+            texto. É uma abordagem que considera a jornada do leitor como uma
+            experiência fluida, onde elementos visuais e textuais se entrelaçam
+            para criar uma narrativa envolvente. Em plataformas como Medium,
+            blogs profissionais e publicações de longo formato, essa técnica tem
+            se mostrado essencial para manter a atenção do usuário.
+          </p>
+
+          <p>
+            Estudos mostram que artigos com elementos visuais entremeados no
+            texto têm taxas de retenção 65% maiores do que aqueles com blocos
+            contínuos de texto. A chave está em quebrar a monotonia visual com
+            imagens, citações em destaque e infográficos que complementam a
+            narrativa sem interrompê-la.
+          </p>
+        </div>
+
+        <!-- CITAÇÃO EM DESTAQUE -->
+        <div class="quote-block" onclick="alert('Citação em destaque')">
+          Conteúdo imersivo não é sobre distrair o leitor, mas sobre guiá-lo
+          suavemente através de uma história bem contada.
+          <div class="quote-author">— Sarah Johnson, UX Writer</div>
+        </div>
+
+        <!-- CONTINUAÇÃO DO TEXTO -->
+        <div class="article-text">
+          <p>
+            Um dos elementos mais poderosos do design imersivo é a citação em
+            destaque. Ela funciona como uma pausa visual, um momento de respiro
+            que também reforça os pontos mais importantes do artigo. Quando bem
+            posicionada, a citação quebra o fluxo do texto de forma proposital,
+            criando ênfase e ritmo à leitura.
+          </p>
+
+          <p>
+            Outro componente crucial são os elementos visuais informativos.
+            Gráficos, infográficos e ilustrações não apenas decoram, mas
+            explicam conceitos complexos de forma acessível. Um bom infográfico
+            pode substituir vários parágrafos de explicação, tornando o conteúdo
+            mais escaneável e compreensível.
+          </p>
+        </div>
+
+        <!-- GRÁFICO / INFOGRAFIA -->
+        <div
+          class="infographic"
+          onclick="alert('Infográfico: Engajamento por formato de conteúdo')"
+        >
+          <span>📊 ENG AJAMENTO +65%</span>
+        </div>
+
+        <!-- MAIS TEXTO -->
+        <div class="article-text">
+          <p>
+            A inclusão de vídeos relacionados é outra estratégia eficaz. Vídeos
+            quebram a monotonia do texto longo e oferecem uma alternativa para
+            leitores que preferem consumo audiovisual. Estudos indicam que
+            artigos com vídeo mantêm os usuários na página por até 2x mais
+            tempo.
+          </p>
+
+          <p>
+            É importante, porém, que os vídeos sejam complementares e não apenas
+            enfeites. Um vídeo que repete exatamente o que o texto já disse pode
+            frustrar o leitor. O ideal é que ele adicione uma nova camada de
+            informação, como uma entrevista, demonstração ou animação
+            explicativa.
+          </p>
+        </div>
+
+        <!-- VÍDEO RELACIONADO -->
+        <div
+          class="video-related"
+          onclick="alert('Vídeo: Como criar conteúdo imersivo - exemplo')"
+        >
+          <!-- O pseudo-elemento ::after mostra o ícone de play -->
+        </div>
+
+        <!-- CONCLUSÃO DO ARTIGO -->
+        <div class="conclusion">
+          <p>
+            <strong>Conclusão:</strong> O design de conteúdo imersivo é uma
+            ferramenta poderosa para criadores que desejam não apenas informar,
+            mas proporcionar uma experiência memorável. Ao combinar texto
+            fluido, elementos visuais estratégicos e interações sutis, é
+            possível transformar um artigo comum em uma jornada que o leitor não
+            esquecerá.
+          </p>
+          <p style="margin-top: 15px; font-style: italic; color: #6b7280">
+            Publicado em 24 de fevereiro de 2026 • 8 min de leitura
+          </p>
+        </div>
+      </article>
+
+      <!-- SEÇÃO DE COMENTÁRIOS -->
+      <section class="comments-section">
+        <h3 class="comments-title">
+          💬 COMENTÁRIOS
+          <span>3</span>
+        </h3>
+
+        <!-- Comentário 1 -->
+        <div class="comment" onclick="alert('Comentário de Ana')">
+          <div class="comment-avatar">A</div>
+          <div class="comment-content">
+            <div class="comment-author">Ana Beatriz</div>
+            <div class="comment-date">há 2 horas</div>
+            <div class="comment-text">
+              Excelente artigo! Sempre tive dúvidas sobre como equilibrar texto
+              e elementos visuais. As dicas sobre citações em destaque foram
+              muito úteis.
+            </div>
+            <div class="comment-actions">
+              <span
+                onclick="
+                  event.stopPropagation();
+                  alert('Curtir comentário');
+                "
+                >👍 12</span
+              >
+              <span
+                onclick="
+                  event.stopPropagation();
+                  alert('Responder comentário');
+                "
+                >↩️ Responder</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Comentário 2 -->
+        <div class="comment" onclick="alert('Comentário de Carlos')">
+          <div class="comment-avatar">C</div>
+          <div class="comment-content">
+            <div class="comment-author">Carlos Eduardo</div>
+            <div class="comment-date">há 5 horas</div>
+            <div class="comment-text">
+              A parte sobre infográficos é fundamental. Eu costumava colocar
+              gráficos sem pensar no fluxo da leitura. Agora entendo que eles
+              precisam estar integrados à narrativa.
+            </div>
+            <div class="comment-actions">
+              <span
+                onclick="
+                  event.stopPropagation();
+                  alert('Curtir comentário');
+                "
+                >👍 8</span
+              >
+              <span
+                onclick="
+                  event.stopPropagation();
+                  alert('Responder comentário');
+                "
+                >↩️ Responder</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Comentário 3 -->
+        <div class="comment" onclick="alert('Comentário de Juliana')">
+          <div class="comment-avatar">J</div>
+          <div class="comment-content">
+            <div class="comment-author">Juliana Mendes</div>
+            <div class="comment-date">há 1 dia</div>
+            <div class="comment-text">
+              Ótima referência sobre o Medium. Percebo que os artigos de maior
+              sucesso na plataforma seguem exatamente essa estrutura: título
+              forte, imagem de abertura, citações e elementos visuais
+              entremeados.
+            </div>
+            <div class="comment-actions">
+              <span
+                onclick="
+                  event.stopPropagation();
+                  alert('Curtir comentário');
+                "
+                >👍 24</span
+              >
+              <span
+                onclick="
+                  event.stopPropagation();
+                  alert('Responder comentário');
+                "
+                >↩️ Responder</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário de comentário -->
+        <div class="comment-form">
+          <input
+            type="text"
+            placeholder="Seu nome"
+            value=""
+            onclick="alert('Campo de nome (demonstração)')"
+          />
+          <input
+            type="text"
+            placeholder="Seu comentário"
+            value=""
+            onclick="alert('Campo de comentário (demonstração)')"
+          />
+          <button onclick="alert('Comentário enviado (simulação)')">
+            ENVIAR
+          </button>
+        </div>
+      </section>
+
+      <!-- RODAPÉ -->
+      <footer class="footer">
+        <div>© 2026 ImmersiveContent — Design de Conteúdo Longo</div>
+        <div style="margin-top: 10px; opacity: 0.6">
+          Blog profissional • Estilo Medium • Leitura fluida
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
